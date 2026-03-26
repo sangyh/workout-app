@@ -164,7 +164,7 @@ function buildSteps(workoutKey, phase) {
 // ─── STORAGE ────────────────────────────────────────────────────────
 const STORAGE_KEY = "workout_log_v3";
 function loadLog() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; } }
-function saveLog(log) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(log)); } catch {} }
+function saveLog(log) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(log)); } catch { } }
 function todayKey() { return new Date().toISOString().slice(0, 10); }
 function getWeekNumber(log) {
   const dates = Object.keys(log).filter((k) => log[k]?.completed).sort();
@@ -355,7 +355,7 @@ export default function App() {
             </div>
           </div>
           <div style={{ marginTop: 14, display: "flex", gap: 4 }}>
-            {[1,2,3,4,5,6,7,8].map((w) => <div key={w} style={{ flex: 1, height: 4, borderRadius: 2, background: w <= week ? (w === week ? "#E8FF47" : "rgba(232,255,71,0.3)") : "rgba(255,255,255,0.06)" }} />)}
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((w) => <div key={w} style={{ flex: 1, height: 4, borderRadius: 2, background: w <= week ? (w === week ? "#E8FF47" : "rgba(232,255,71,0.3)") : "rgba(255,255,255,0.06)" }} />)}
           </div>
           <div style={{ fontSize: 12, ...S.muted, marginTop: 10 }}>{phase.desc} · {totalCompleted} total sessions</div>
         </div>
@@ -391,7 +391,7 @@ export default function App() {
         <div style={{ margin: "16px 20px 0", padding: "18px 20px", borderRadius: 14, background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.04)" }}>
           <div style={{ fontSize: 10, letterSpacing: 2, textTransform: "uppercase", ...S.dim, marginBottom: 10 }}>SCHEDULE</div>
           <div style={{ display: "flex", gap: 6 }}>
-            {["M","T","W","T","F","S","S"].map((d, i) => {
+            {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => {
               const on = i === 0 || i === 3 || i === 5;
               return <div key={i} style={{ flex: 1, textAlign: "center", padding: "8px 0", borderRadius: 8, fontSize: 12, fontWeight: 600, background: on ? "rgba(232,255,71,0.08)" : "transparent", color: on ? "#E8FF47" : "rgba(255,255,255,0.15)", border: on ? "1px solid rgba(232,255,71,0.15)" : "1px solid transparent" }}>{d}</div>;
             })}
