@@ -542,6 +542,35 @@ export default function App() {
         <div style={{ ...S.mono, fontSize: 12, color: c }}>{sets} × {reps}</div>
       </div>
     );
+    const SupersetFlow = ({ a, b, sets, c }) => (
+      <div style={{ background: `${c}08`, border: `1px solid ${c}20`, borderRadius: 12, padding: "14px 16px", marginBottom: 14 }}>
+        <div style={{ fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: c, marginBottom: 10, fontWeight: 600 }}>ORDER — ALTERNATE LIKE THIS</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+          {Array.from({ length: sets }, (_, s) => (
+            <div key={s} style={{ display: "flex", alignItems: "center", gap: 0, flexWrap: "wrap" }}>
+              <span style={{ ...S.mono, fontSize: 12, color: "#fff", background: "rgba(255,255,255,0.06)", padding: "3px 8px", borderRadius: 6 }}>{a}</span>
+              <span style={{ ...S.mono, fontSize: 10, color: "rgba(255,255,255,0.2)", padding: "0 6px" }}>→ 20s →</span>
+              <span style={{ ...S.mono, fontSize: 12, color: "#fff", background: "rgba(255,255,255,0.06)", padding: "3px 8px", borderRadius: 6 }}>{b}</span>
+              {s < sets - 1 && <span style={{ ...S.mono, fontSize: 10, color: "rgba(255,255,255,0.2)", padding: "0 6px" }}>→ 60s rest →</span>}
+              {s === sets - 1 && <span style={{ ...S.mono, fontSize: 10, color: "rgba(255,255,255,0.15)", padding: "0 6px" }}>→ done</span>}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+    const SingleFlow = ({ a, sets, c }) => (
+      <div style={{ background: `${c}08`, border: `1px solid ${c}20`, borderRadius: 12, padding: "14px 16px", marginBottom: 14 }}>
+        <div style={{ fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: c, marginBottom: 10, fontWeight: 600 }}>ORDER</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 0, flexWrap: "wrap" }}>
+          {Array.from({ length: sets }, (_, s) => (
+            <span key={s} style={{ display: "flex", alignItems: "center" }}>
+              <span style={{ ...S.mono, fontSize: 12, color: "#fff", background: "rgba(255,255,255,0.06)", padding: "3px 8px", borderRadius: 6 }}>{a}</span>
+              {s < sets - 1 && <span style={{ ...S.mono, fontSize: 10, color: "rgba(255,255,255,0.2)", padding: "0 6px" }}>→ 45s →</span>}
+            </span>
+          ))}
+        </div>
+      </div>
+    );
 
     return (
       <div style={{ ...S.page, padding: "0 0 60px" }}>
@@ -587,6 +616,30 @@ export default function App() {
             <Li>Dead hang from pull-up bar or scapular pulls: 10–20 sec</Li>
           </Card>
 
+          {/* ── HOW SUPERSETS WORK ── */}
+          <H2>How Supersets Work</H2>
+          <Card>
+            <P>Exercises are grouped in pairs. You alternate between the two exercises set by set — you do NOT finish all sets of one exercise before starting the next.</P>
+            <div style={{ background: "rgba(232,255,71,0.05)", border: "1px solid rgba(232,255,71,0.15)", borderRadius: 10, padding: "12px 14px", marginTop: 10, marginBottom: 6 }}>
+              <div style={{ fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: "#E8FF47", marginBottom: 8, fontWeight: 600 }}>EXAMPLE: PAIR WITH 3 SETS</div>
+              <div style={{ ...S.mono, fontSize: 12, color: "rgba(255,255,255,0.6)", lineHeight: 2 }}>
+                Exercise A (set 1)<br />
+                ↓ rest 20s<br />
+                Exercise B (set 1)<br />
+                ↓ rest 60s<br />
+                Exercise A (set 2)<br />
+                ↓ rest 20s<br />
+                Exercise B (set 2)<br />
+                ↓ rest 60s<br />
+                Exercise A (set 3)<br />
+                ↓ rest 20s<br />
+                Exercise B (set 3)<br />
+                ↓ done — move to next pair
+              </div>
+            </div>
+            <P>The guided mode handles this automatically.</P>
+          </Card>
+
           {/* ── 8 WEEK PHASES ── */}
           <H2>8-Week Phases</H2>
           <div style={{ display: "flex", gap: 8, marginBottom: 16 }}>
@@ -606,6 +659,7 @@ export default function App() {
           <H2><Tag c="#E8FF47">A</Tag> Workout A</H2>
 
           <H3 color="rgba(255,255,255,0.3)">Pair 1</H3>
+          <SupersetFlow a="Goblet Squat" b="Push-Up" sets={3} c="#E8FF47" />
 
           <Card>
             <ExHeader name="1) Goblet Squat" sets="3" reps="8–15" c="#E8FF47" />
@@ -653,9 +707,8 @@ export default function App() {
             <Li>Slow lowering</Li>
             <Li>Pause at bottom</Li>
           </Card>
-          <P>Do Goblet Squat, then Push-Up, then rest.</P>
-
           <H3 color="rgba(255,255,255,0.3)">Pair 2</H3>
+          <SupersetFlow a="One-Arm Row" b="RDL" sets={3} c="#E8FF47" />
 
           <Card>
             <ExHeader name="3) One-Arm Dumbbell Row" sets="3" reps="8–15 each side" c="#E8FF47" />
@@ -705,9 +758,8 @@ export default function App() {
             <Li>3-second lower</Li>
             <Li>Pause in stretch position</Li>
           </Card>
-          <P>Do Row, then RDL, then rest.</P>
-
           <H3 color="rgba(255,255,255,0.3)">Finisher</H3>
+          <SingleFlow a="Plank" sets={2} c="#E8FF47" />
 
           <Card>
             <ExHeader name="5) Plank" sets="2" reps="20–45 sec" c="#E8FF47" />
@@ -729,6 +781,7 @@ export default function App() {
           <H2><Tag c="#47E8FF">B</Tag> Workout B</H2>
 
           <H3 color="rgba(255,255,255,0.3)">Pair 1</H3>
+          <SupersetFlow a="Split Squat/Lunge" b="Pull-Up" sets={3} c="#47E8FF" />
 
           <Card>
             <ExHeader name="1) Bulgarian Split Squat or Reverse Lunge" sets="3" reps="8–12 each leg" c="#47E8FF" />
@@ -787,9 +840,8 @@ export default function App() {
             <Li c="rgba(255,100,100,0.5)">Dropping too fast</Li>
             <P>Progression: Start with negatives if needed → assisted reps → full reps.</P>
           </Card>
-          <P>Do split squat/lunge, then pull-ups, then rest.</P>
-
           <H3 color="rgba(255,255,255,0.3)">Pair 2</H3>
+          <SupersetFlow a="Overhead Press" b="RDL" sets={3} c="#47E8FF" />
 
           <Card>
             <ExHeader name="3) Dumbbell Overhead Press" sets="3" reps="8–15" c="#47E8FF" />
@@ -817,9 +869,8 @@ export default function App() {
             <ExHeader name="4) Dumbbell RDL" sets="2–3" reps="8–15" c="#47E8FF" />
             <P>Same exercise as Workout A.</P>
           </Card>
-          <P>Do press, then RDL, then rest.</P>
-
           <H3 color="rgba(255,255,255,0.3)">Finisher</H3>
+          <SingleFlow a="Knee Raise / Sit-Up" sets={2} c="#47E8FF" />
 
           <Card>
             <ExHeader name="5) Hanging Knee Raise or Sit-Up" sets="2" reps="8–15" c="#47E8FF" />
