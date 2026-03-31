@@ -10,21 +10,22 @@ const WORKOUTS = {
       {
         label: "Pair 1",
         exercises: [
-          { name: "Goblet Squat", sets: 3, reps: "8–15", icon: "⬇", cues: ["Sit down, not fold over", "Knees can go forward", "Keep dumbbell close"], harder: ["Heavier DB", "2s pause at bottom", "Slower lowering"] },
-          { name: "Push-Up", sets: 3, reps: "8–20", icon: "↗", cues: ["Body stiff like a plank", "Chest down, push floor away", "Elbows 30–45°"], harder: ["Feet elevated", "Slow lowering", "Pause at bottom"] },
+          { name: "Goblet Squat", sets: 3, reps: "8–12", icon: "⬇", cues: ["Sit down, not fold over", "Knees can go forward", "Keep dumbbell close"], harder: ["Heavier DB", "2s pause at bottom", "Slower lowering"] },
+          { name: "Push-Up", sets: 3, reps: "8–15", icon: "↗", cues: ["Body stiff like a plank", "Chest down, push floor away", "Elbows 30–45°"], harder: ["Lower the incline", "Feet elevated", "Pause at bottom"] },
         ],
       },
       {
         label: "Pair 2",
         exercises: [
           { name: "One-Arm DB Row", sets: 3, reps: "8–15 /side", icon: "←", cues: ["Pull with elbow, not hand", "Row toward hip", "Torso still"], harder: ["Heavier DB", "1s squeeze at top", "Slower lowering"] },
-          { name: "Dumbbell RDL", sets: 3, reps: "8–15", icon: "⤵", cues: ["Close car door with your butt", "Hips back", "DBs close to legs"], harder: ["Heavier DBs", "3s lowering", "Pause in stretch"] },
+          { name: "DB Glute Bridge / Hip Thrust", sets: 3, reps: "10–15", icon: "⬆", cues: ["Drive through whole foot", "Ribs down", "Squeeze glutes at top"], harder: ["Heavier DB on hips", "2s pause at top", "Single-leg version"] },
         ],
       },
       {
-        label: "Finisher",
+        label: "Pair 3",
         exercises: [
-          { name: "Plank", sets: 2, reps: "20–45 sec", icon: "—", cues: ["Ribs down", "Butt slightly tucked", "Breathe normally"], harder: ["Longer holds", "Add shoulder taps"] },
+          { name: "Suitcase Carry", sets: 2, reps: "30–45 sec /side", icon: "↔", cues: ["Stand tall", "Don't lean toward the weight", "Walk slow and controlled"], harder: ["Heavier DB", "Longer walk", "Slower pace"] },
+          { name: "Side Plank", sets: 2, reps: "20–40 sec /side", icon: "—", cues: ["Straight line ear to ankle", "Push floor away", "Keep hips high"], harder: ["Longer holds", "Top-leg raise", "Weighted side plank"] },
         ],
       },
     ],
@@ -37,21 +38,22 @@ const WORKOUTS = {
       {
         label: "Pair 1",
         exercises: [
-          { name: "Bulgarian Split Squat / Rev. Lunge", sets: 3, reps: "8–12 /leg", icon: "⬇", cues: ["Work is in front leg", "Elevator, not escalator", "Control the descent"], harder: ["Heavier DBs", "Bulgarian over reverse lunge", "Pause at bottom"] },
-          { name: "Pull-Up / Negative", sets: 3, reps: "3–10", icon: "↑", cues: ["Pull elbows to ribs", "Chest up", "Don't crane neck over bar"], harder: ["Full reps over negatives", "Slower negatives", "More reps"] },
+          { name: "Reverse Lunge / Bulgarian Split Squat", sets: 3, reps: "8–12 /leg", icon: "⬇", cues: ["Work is in front leg", "Elevator, not escalator", "Control the descent"], harder: ["Heavier DBs", "Bulgarian over reverse lunge", "Pause at bottom"] },
+          { name: "DB Overhead Press", sets: 3, reps: "8–12", icon: "⇑", cues: ["Ribs down", "Don't lean way back", "Press up smoothly"], harder: ["Heavier DBs", "Slower lowering", "One-arm version"] },
         ],
       },
       {
         label: "Pair 2",
         exercises: [
-          { name: "DB Overhead Press", sets: 3, reps: "8–15", icon: "⇑", cues: ["Ribs down", "Don't lean way back", "Press up smoothly"], harder: ["Heavier DBs", "Slower lowering", "One-arm version"] },
-          { name: "Dumbbell RDL", sets: 3, reps: "8–15", icon: "⤵", cues: ["Hips back", "Flat back", "Feel hamstrings & glutes"], harder: ["Heavier DBs", "3s lowering", "Pause in stretch"] },
+          { name: "Inverted Row / Assisted Pull-Up / Negative", sets: 3, reps: "5–10", icon: "↑", cues: ["Pull elbows to ribs", "Keep body rigid", "Control the lowering"], harder: ["Longer 5–8s negatives", "Lighter assistance", "Full pull-ups"] },
+          { name: "Lateral Lunge", sets: 2, reps: "6–10 /side", icon: "↔", cues: ["Sit into one hip", "Keep other leg long", "Push floor away to return"], harder: ["Hold DB goblet-style", "Pause in bottom", "Increase depth slowly"] },
         ],
       },
       {
-        label: "Finisher",
+        label: "Pair 3",
         exercises: [
-          { name: "Hanging Knee Raise / Sit-Up", sets: 2, reps: "8–15", icon: "⤴", cues: ["Curl pelvis upward", "Avoid huge swing", "Lower slowly"], harder: ["Straight leg raises", "Slower reps"] },
+          { name: "Farmer Carry", sets: 2, reps: "30–45 sec", icon: "↕", cues: ["Tall posture", "Short quick steps", "Squeeze handles hard"], harder: ["Heavier DBs", "Longer walk", "Nasal breathing only"] },
+          { name: "Dead Bug / Hanging Knee Raise", sets: 2, reps: "6–12 /side", icon: "⤴", cues: ["Low back gently down", "Exhale as limbs move", "Move slowly"], harder: ["Longer exhale", "Straight-leg dead bug", "Stricter hanging raises"] },
         ],
       },
     ],
@@ -64,22 +66,22 @@ const WORKOUTS = {
       {
         label: "Pair 1",
         exercises: [
-          { name: "Push-Up", sets: 3, reps: "8–20", icon: "↗", cues: ["Plank body", "Chest to floor"], harder: [] },
-          { name: "Pull-Up / DB Row", sets: 3, reps: "5–15", icon: "←", cues: ["Elbows to ribs"], harder: [] },
+          { name: "Farmer Carry", sets: 2, reps: "30–45 sec", icon: "↕", cues: ["Tall posture", "Quiet steps", "Don't let shoulders slump"], harder: ["Heavier DBs", "Longer walk"] },
+          { name: "Dead Hang / Scap Pull", sets: 2, reps: "15–30 sec", icon: "↓", cues: ["Long neck", "Shoulders move down slightly", "No wild swinging"], harder: ["Longer hangs", "More scap pulls"] },
         ],
       },
       {
         label: "Pair 2",
         exercises: [
-          { name: "Goblet Squat", sets: 3, reps: "8–15", icon: "⬇", cues: ["Sit between legs", "Chest up"], harder: [] },
-          { name: "RDL", sets: 3, reps: "8–15", icon: "⤵", cues: ["Hips back", "Flat back"], harder: [] },
+          { name: "Hip Flexor Stretch", sets: 2, reps: "30–45 sec /side", icon: "↘", cues: ["Tuck pelvis slightly", "Squeeze back-side glute", "Reach arm up if it helps"], harder: ["Longer hold"] },
+          { name: "90/90 T-Spine Reach", sets: 2, reps: "5–8 /side", icon: "↺", cues: ["Keep hips stacked", "Reach long", "Move with your breath"], harder: ["Slower reps"] },
         ],
       },
       {
         label: "Pair 3",
         exercises: [
-          { name: "Overhead Press", sets: 2, reps: "8–15", icon: "⇑", cues: ["Ribs down"], harder: [] },
-          { name: "Plank / Knee Raise", sets: 2, reps: "20–45s / 8–15", icon: "—", cues: ["Breathe normally"], harder: [] },
+          { name: "Glute Bridge", sets: 2, reps: "10–15", icon: "⬆", cues: ["Drive through heels", "Ribs down", "Squeeze glutes"], harder: ["Pause at top", "Single-leg version"] },
+          { name: "Dead Bug", sets: 2, reps: "6–10 /side", icon: "—", cues: ["Move slowly", "Exhale fully", "Keep low back stable"], harder: ["Longer exhale", "Straight-leg version"] },
         ],
       },
     ],
@@ -88,8 +90,10 @@ const WORKOUTS = {
 
 const WEEK_PHASES = [
   { weeks: [1, 2], label: "Learn", sets: 2, desc: "2 sets · Focus on form" },
-  { weeks: [3, 4, 5], label: "Build", sets: 3, desc: "3 sets · Add reps" },
-  { weeks: [6, 7, 8], label: "Push", sets: 3, desc: "3 sets · Improve load/control" },
+  { weeks: [3], label: "Build", sets: 3, desc: "3 sets · Add reps" },
+  { weeks: [4], label: "Deload", sets: 2, desc: "2 sets · Leave 3+ reps in reserve" },
+  { weeks: [5, 6, 7], label: "Build", sets: 3, desc: "3 sets · Add reps or load" },
+  { weeks: [8], label: "Push", sets: 3, desc: "3 sets · Improve load/control" },
 ];
 
 function getPhase(week) {
@@ -98,11 +102,18 @@ function getPhase(week) {
 
 function isCoreLike(name) {
   const n = name.toLowerCase();
-  return n.includes("plank") || n.includes("knee raise") || n.includes("sit-up");
+  return n.includes("plank") || n.includes("knee raise") || n.includes("sit-up") || n.includes("dead bug");
 }
 
 function getEffectiveSets(exercise, phase) {
   return isCoreLike(exercise.name) ? Math.min(exercise.sets, 2) : Math.min(exercise.sets, phase.sets);
+}
+
+function getDefaultTarget(repsLabel) {
+  if (!repsLabel) return 8;
+  if (repsLabel.includes("sec")) return 30;
+  const match = repsLabel.match(/(\d+)/);
+  return match ? parseInt(match[1], 10) : 8;
 }
 
 // Build guided step sequence: alternating superset flow
@@ -167,10 +178,8 @@ function loadLog() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) 
 function saveLog(log) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(log)); } catch { } }
 function todayKey() { return new Date().toISOString().slice(0, 10); }
 function getWeekNumber(log) {
-  const dates = Object.keys(log).filter((k) => log[k]?.completed).sort();
-  if (!dates.length) return 1;
-  const diff = Math.floor((new Date() - new Date(dates[0])) / (7 * 86400000));
-  return Math.min(Math.max(diff + 1, 1), 8);
+  const completedSessions = Object.values(log).filter((v) => v?.completed).length;
+  return Math.min(Math.max(Math.floor(completedSessions / 2) + 1, 1), 8);
 }
 
 // ─── STYLES ─────────────────────────────────────────────────────────
@@ -312,9 +321,9 @@ export default function App() {
     setSteps(builtSteps);
     setActiveWorkout(key);
     setStepIndex(0);
-    // Default reps to 8 for every exercise step
+    // Default entry to the low end of the target range.
     const defaultReps = {};
-    builtSteps.forEach((s, i) => { if (s.type === "exercise") defaultReps[i] = 8; });
+    builtSteps.forEach((s, i) => { if (s.type === "exercise") defaultReps[i] = getDefaultTarget(s.exercise.reps); });
     setRepsLog(defaultReps);
     setView("guided");
   }
@@ -589,18 +598,16 @@ export default function App() {
             <H4>1) Train 2 days minimum</H4>
             <Li c="#E8FF47">Monday: Workout A</Li>
             <Li c="#E8FF47">Thursday or Friday: Workout B</Li>
-            <Li>If you get a 3rd day: Saturday or Sunday: Workout C</Li>
+            <Li>If you get a 3rd day: use Workout C as a short movement reset</Li>
 
             <H4>2) Do not crush yourself</H4>
             <P>For most sets, stop when you feel you could do about 1–3 more reps with good form. Hard effort, but not sloppy, not complete failure on every set.</P>
 
             <H4>3) Progress simply</H4>
-            <P>Each exercise has a rep range. Example: 8–12 reps.</P>
-            <Li>Week 1: 8, 8, 8</Li>
-            <Li>Week 2: 9, 8, 8</Li>
-            <Li>Week 3: 10, 9, 8</Li>
-            <Li>Keep building</Li>
-            <Li c="#E8FF47">When you can do 12 reps on all sets with good form, make it harder: heavier dumbbells, slow the lowering, pause at the bottom, or use a harder variation</Li>
+            <P>Each exercise has a rep range. Start with a weight you could probably do for a few reps more than the target. The first week should feel smooth.</P>
+            <Li>Stay at the low end until the movement feels clean</Li>
+            <Li>Add reps across sets before you add load</Li>
+            <Li c="#E8FF47">When you hit the top of the range on all work sets with good form, make it harder: more load, less assistance, slower lowering, longer pause, or a harder variation</Li>
 
             <H4>4) Rest</H4>
             <Li>Between exercises in a superset: <strong style={{ color: "#fff" }}>15–30 sec</strong></Li>
@@ -614,6 +621,10 @@ export default function App() {
             <Li>Hip hinges with no weight: 10</Li>
             <Li>Incline push-ups against couch/table or wall: 8</Li>
             <Li>Dead hang from pull-up bar or scapular pulls: 10–20 sec</Li>
+            <H4>6) Cool down for 2–3 min</H4>
+            <Li>Hip flexor stretch: 30 sec /side</Li>
+            <Li>90/90 thoracic reach: 5 slow reps /side</Li>
+            <Li>Dead hang or doorway chest stretch: 20–30 sec</Li>
           </Card>
 
           {/* ── HOW SUPERSETS WORK ── */}
@@ -651,277 +662,124 @@ export default function App() {
               </div>
             ))}
           </div>
-          <P>If you are very tired one week, keep the same reps instead of forcing progress.</P>
+          <P>Weeks advance off completed sessions, not just calendar time. Week 4 is a planned deload. Deload early if sleep is poor for several nights, joints ache, or performance clearly drops.</P>
 
           <Divider />
 
           {/* ════════════════ WORKOUT A ════════════════ */}
           <H2><Tag c="#E8FF47">A</Tag> Workout A</H2>
+          <P>Full-body session with squat, horizontal push/pull, direct glute work, and trunk stability.</P>
 
           <H3 color="rgba(255,255,255,0.3)">Pair 1</H3>
           <SupersetFlow a="Goblet Squat" b="Push-Up" sets={3} c="#E8FF47" />
 
           <Card>
-            <ExHeader name="1) Goblet Squat" sets="3" reps="8–15" c="#E8FF47" />
-            <H4>How to do it</H4>
-            <Li>Hold one dumbbell vertically at your chest</Li>
-            <Li>Feet about shoulder-width apart</Li>
-            <Li>Keep chest up</Li>
-            <Li>Bend knees and hips and sit down between your legs</Li>
-            <Li>Go as low as you can while keeping balance and back neutral</Li>
-            <Li>Stand back up by pushing through whole foot</Li>
-            <H4>Think</H4>
-            <Li c="#E8FF47">"Sit down, not fold over"</Li>
-            <Li c="#E8FF47">Knees can go forward</Li>
-            <Li c="#E8FF47">Keep dumbbell close to chest</Li>
-            <H4>Common mistakes</H4>
-            <Li c="rgba(255,100,100,0.5)">Heels lifting</Li>
-            <Li c="rgba(255,100,100,0.5)">Collapsing chest</Li>
-            <Li c="rgba(255,100,100,0.5)">Rushing the bottom</Li>
-            <H4>Make harder</H4>
-            <Li>Heavier dumbbell</Li>
-            <Li>2-second pause at bottom</Li>
-            <Li>Slower lowering</Li>
+            <ExHeader name="1) Goblet Squat" sets="2–3" reps="8–12" c="#E8FF47" />
+            <P>Main knee-dominant leg work. Keep the dumbbell close, sit between your legs, and own the bottom position.</P>
+            <Li c="#E8FF47">Use a range you can control without heels popping up</Li>
+            <Li c="#E8FF47">When 12s are clean across all work sets, go heavier</Li>
           </Card>
 
           <Card>
-            <ExHeader name="2) Push-Up" sets="3" reps="8–20" c="#E8FF47" />
-            <H4>How to do it</H4>
-            <Li>Hands a little wider than shoulder width</Li>
-            <Li>Body in straight line from shoulders to heels</Li>
-            <Li>Lower chest toward floor</Li>
-            <Li>Elbows at about 30–45 degrees from body, not flared straight out</Li>
-            <Li>Press back up</Li>
-            <H4>If full push-ups are too hard</H4>
-            <Li>Do them with hands on couch, bench, table, or bed</Li>
-            <Li>Or do knee push-ups</Li>
-            <H4>Think</H4>
-            <Li c="#E8FF47">"Keep body stiff like a plank"</Li>
-            <Li c="#E8FF47">"Chest down, push floor away"</Li>
-            <H4>Common mistakes</H4>
-            <Li c="rgba(255,100,100,0.5)">Hips sagging</Li>
-            <Li c="rgba(255,100,100,0.5)">Chin reaching first</Li>
-            <Li c="rgba(255,100,100,0.5)">Elbows flaring too much</Li>
-            <H4>Make harder</H4>
-            <Li>Feet elevated</Li>
-            <Li>Slow lowering</Li>
-            <Li>Pause at bottom</Li>
+            <ExHeader name="2) Push-Up" sets="2–3" reps="8–15" c="#E8FF47" />
+            <P>Main horizontal push. Start on an incline if needed and lower the incline over time before chasing harder variations.</P>
+            <Li>Keep ribs down and whole body stiff</Li>
+            <Li>Use a setup that lets every rep look the same</Li>
           </Card>
+
           <H3 color="rgba(255,255,255,0.3)">Pair 2</H3>
-          <SupersetFlow a="One-Arm Row" b="RDL" sets={3} c="#E8FF47" />
+          <SupersetFlow a="One-Arm Row" b="Glute Bridge" sets={3} c="#E8FF47" />
 
           <Card>
-            <ExHeader name="3) One-Arm Dumbbell Row" sets="3" reps="8–15 each side" c="#E8FF47" />
-            <H4>How to do it</H4>
-            <Li>Place one hand on a chair/couch/bench or brace on your thigh</Li>
-            <Li>Hinge forward so torso is angled down</Li>
-            <Li>Hold dumbbell in other hand</Li>
-            <Li>Pull elbow back toward hip</Li>
-            <Li>Lower under control</Li>
-            <H4>Think</H4>
-            <Li c="#E8FF47">"Pull with elbow, not hand"</Li>
-            <Li c="#E8FF47">"Row toward pocket/hip"</Li>
-            <Li c="#E8FF47">Keep torso mostly still</Li>
-            <H4>Common mistakes</H4>
-            <Li c="rgba(255,100,100,0.5)">Twisting whole body</Li>
-            <Li c="rgba(255,100,100,0.5)">Shrugging shoulder up</Li>
-            <Li c="rgba(255,100,100,0.5)">Yanking weight</Li>
-            <H4>Make harder</H4>
-            <Li>Heavier dumbbell</Li>
-            <Li>1-second squeeze at top</Li>
-            <Li>Slower lowering</Li>
+            <ExHeader name="3) One-Arm Dumbbell Row" sets="2–3" reps="8–15 each side" c="#E8FF47" />
+            <P>Main horizontal pull. Brace well, pull the elbow toward the hip, and avoid twisting just to finish the rep.</P>
           </Card>
 
           <Card>
-            <ExHeader name="4) Dumbbell Romanian Deadlift (RDL)" sets="3" reps="8–15" c="#E8FF47" />
-            <H4>How to do it</H4>
-            <Li>Hold dumbbells in front of thighs</Li>
-            <Li>Soft bend in knees</Li>
-            <Li>Push hips backward</Li>
-            <Li>Keep back flat/neutral</Li>
-            <Li>Lower dumbbells down your legs until hamstrings feel stretched</Li>
-            <Li>Stand up by driving hips forward</Li>
-            <H4>Think</H4>
-            <Li c="#E8FF47">"Close car door with your butt"</Li>
-            <Li c="#E8FF47">"Hips back"</Li>
-            <Li c="#E8FF47">"Keep dumbbells close"</Li>
-            <H4>You should feel</H4>
-            <Li>Hamstrings</Li>
-            <Li>Glutes</Li>
-            <Li>Not lower-back strain</Li>
-            <H4>Common mistakes</H4>
-            <Li c="rgba(255,100,100,0.5)">Squatting instead of hinging</Li>
-            <Li c="rgba(255,100,100,0.5)">Rounding low back</Li>
-            <Li c="rgba(255,100,100,0.5)">Lowering too far just to chase range</Li>
-            <H4>Make harder</H4>
-            <Li>Heavier dumbbells</Li>
-            <Li>3-second lower</Li>
-            <Li>Pause in stretch position</Li>
+            <ExHeader name="4) DB Glute Bridge / Hip Thrust" sets="2–3" reps="10–15" c="#E8FF47" />
+            <P>This replaces the duplicate RDL. It gives direct glute work with less lower-back fatigue and better hip-extension training for long desk days.</P>
+            <Li>Drive through the whole foot and pause at the top</Li>
+            <Li>Keep ribs down so it feels like glutes, not low back</Li>
           </Card>
-          <H3 color="rgba(255,255,255,0.3)">Finisher</H3>
-          <SingleFlow a="Plank" sets={2} c="#E8FF47" />
+
+          <H3 color="rgba(255,255,255,0.3)">Pair 3</H3>
+          <SupersetFlow a="Suitcase Carry" b="Side Plank" sets={2} c="#E8FF47" />
 
           <Card>
-            <ExHeader name="5) Plank" sets="2" reps="20–45 sec" c="#E8FF47" />
-            <H4>How to do it</H4>
-            <Li>Elbows under shoulders</Li>
-            <Li>Body straight</Li>
-            <Li>Squeeze glutes and abs</Li>
-            <Li>Breathe normally</Li>
-            <H4>Think</H4>
-            <Li c="#E8FF47">"Ribs down"</Li>
-            <Li c="#E8FF47">"Butt slightly tucked"</Li>
-            <Li c="#E8FF47">Do not let low back sag</Li>
-            <P>Option: Dead hang from bar for 15–30 sec if you like that better as an extra.</P>
+            <ExHeader name="5) Suitcase Carry" sets="2" reps="30–45 sec each side" c="#E8FF47" />
+            <P>One dumbbell only. Walk slowly without leaning toward it. This is one of the most useful parent-life exercises in the whole program.</P>
+          </Card>
+
+          <Card>
+            <ExHeader name="6) Side Plank" sets="2" reps="20–40 sec each side" c="#E8FF47" />
+            <P>Anti-rotation trunk work instead of abs as an afterthought. Keep the body long and hips high.</P>
           </Card>
 
           <Divider />
 
           {/* ════════════════ WORKOUT B ════════════════ */}
           <H2><Tag c="#47E8FF">B</Tag> Workout B</H2>
+          <P>Full-body session with single-leg work, vertical press, pull-up progression, lateral movement, and loaded carries.</P>
 
           <H3 color="rgba(255,255,255,0.3)">Pair 1</H3>
-          <SupersetFlow a="Split Squat/Lunge" b="Pull-Up" sets={3} c="#47E8FF" />
+          <SupersetFlow a="Reverse Lunge" b="Overhead Press" sets={3} c="#47E8FF" />
 
           <Card>
-            <ExHeader name="1) Bulgarian Split Squat or Reverse Lunge" sets="3" reps="8–12 each leg" c="#47E8FF" />
-
-            <H4>Easier option: Reverse Lunge</H4>
-            <Li>Stand tall holding dumbbells or bodyweight only</Li>
-            <Li>Step one leg back</Li>
-            <Li>Lower until front thigh is working hard and back knee approaches floor</Li>
-            <Li>Push through front foot to return</Li>
-            <H4>Think</H4>
-            <Li c="#47E8FF">"Most of the work is in the front leg"</Li>
-            <Li c="#47E8FF">Stay balanced</Li>
-            <Li c="#47E8FF">Torso slightly forward is okay</Li>
-            <H4>Common mistakes</H4>
-            <Li c="rgba(255,100,100,0.5)">Tiny step back</Li>
-            <Li c="rgba(255,100,100,0.5)">Pushing mostly off the back foot</Li>
-            <Li c="rgba(255,100,100,0.5)">Wobbling from rushing</Li>
-
-            <H4>Harder option: Bulgarian Split Squat</H4>
-            <Li>Place back foot on couch/chair/bench</Li>
-            <Li>Front foot far enough forward that you can lower straight down</Li>
-            <Li>Hold dumbbells if able</Li>
-            <Li>Lower with control</Li>
-            <Li>Push through front foot to stand</Li>
-            <H4>Think</H4>
-            <Li c="#47E8FF">"Elevator, not escalator"</Li>
-            <Li c="#47E8FF">Go down and up, not lunge way forward</Li>
-            <P>Use reverse lunges first if Bulgarian split squats feel awkward.</P>
+            <ExHeader name="1) Reverse Lunge / Bulgarian Split Squat" sets="2–3" reps="8–12 each leg" c="#47E8FF" />
+            <P>Start with reverse lunges. Move to Bulgarians when balance and control improve. Most of the work should stay in the front leg.</P>
           </Card>
 
           <Card>
-            <ExHeader name="2) Pull-Up / Assisted / Negative" sets="3" reps="varies" c="#47E8FF" />
-
-            <H4>Option A: Pull-Up</H4>
-            <Li>Grip bar about shoulder width</Li>
-            <Li>Start from dead hang</Li>
-            <Li>Pull chest upward by driving elbows down</Li>
-            <Li>Lower under control</Li>
-
-            <H4>Option B: Assisted pull-up</H4>
-            <Li>Use a chair lightly under one foot</Li>
-            <Li>Use just enough help to get reps</Li>
-
-            <H4>Option C: Negative pull-up</H4>
-            <Li>Jump or step to the top position</Li>
-            <Li>Lower slowly for 3–5 seconds</Li>
-            <Li>Repeat</Li>
-
-            <H4>Think</H4>
-            <Li c="#47E8FF">"Pull elbows to ribs"</Li>
-            <Li c="#47E8FF">"Chest up"</Li>
-            <Li c="#47E8FF">Do not just crane neck over bar</Li>
-            <H4>Common mistakes</H4>
-            <Li c="rgba(255,100,100,0.5)">Half reps with no control</Li>
-            <Li c="rgba(255,100,100,0.5)">Kicking wildly</Li>
-            <Li c="rgba(255,100,100,0.5)">Dropping too fast</Li>
-            <P>Progression: Start with negatives if needed → assisted reps → full reps.</P>
+            <ExHeader name="2) DB Overhead Press" sets="2–3" reps="8–12" c="#47E8FF" />
+            <P>Main vertical press. Keep ribs down and do not turn it into a standing backbend.</P>
           </Card>
+
           <H3 color="rgba(255,255,255,0.3)">Pair 2</H3>
-          <SupersetFlow a="Overhead Press" b="RDL" sets={3} c="#47E8FF" />
+          <SupersetFlow a="Inverted Row" b="Lateral Lunge" sets={3} c="#47E8FF" />
 
           <Card>
-            <ExHeader name="3) Dumbbell Overhead Press" sets="3" reps="8–15" c="#47E8FF" />
-            <H4>How to do it</H4>
-            <Li>Stand tall with dumbbells at shoulder height</Li>
-            <Li>Palms can face forward or slightly inward</Li>
-            <Li>Brace abs and glutes</Li>
-            <Li>Press dumbbells overhead</Li>
-            <Li>Lower under control to shoulders</Li>
-            <H4>Think</H4>
-            <Li c="#47E8FF">"Ribs down"</Li>
-            <Li c="#47E8FF">"Don't lean way back"</Li>
-            <Li c="#47E8FF">Press up smoothly</Li>
-            <H4>Common mistakes</H4>
-            <Li c="rgba(255,100,100,0.5)">Arching low back too much</Li>
-            <Li c="rgba(255,100,100,0.5)">Shrugging hard</Li>
-            <Li c="rgba(255,100,100,0.5)">Banging weights together overhead</Li>
-            <H4>Make harder</H4>
-            <Li>Heavier dumbbells</Li>
-            <Li>Slower lowering</Li>
-            <Li>One-arm version</Li>
+            <ExHeader name="3) Inverted Row / Assisted Pull-Up / Negative" sets="2–3" reps="5–10" c="#47E8FF" />
+            <P>Use this progression:</P>
+            <Li>Dead hang and scap pulls to learn position</Li>
+            <Li>Inverted rows if full pull-ups are still far away</Li>
+            <Li>Band or chair-assisted pull-ups next</Li>
+            <Li c="#47E8FF">Only chase full reps after you can control 5–8 second negatives</Li>
           </Card>
 
           <Card>
-            <ExHeader name="4) Dumbbell RDL" sets="2–3" reps="8–15" c="#47E8FF" />
-            <P>Same exercise as Workout A.</P>
+            <ExHeader name="4) Lateral Lunge" sets="2" reps="6–10 each side" c="#47E8FF" />
+            <P>Lateral work for hips, groin, and movement quality. Keep the non-working leg long and sit into one hip.</P>
           </Card>
-          <H3 color="rgba(255,255,255,0.3)">Finisher</H3>
-          <SingleFlow a="Knee Raise / Sit-Up" sets={2} c="#47E8FF" />
+
+          <H3 color="rgba(255,255,255,0.3)">Pair 3</H3>
+          <SupersetFlow a="Farmer Carry" b="Dead Bug" sets={2} c="#47E8FF" />
 
           <Card>
-            <ExHeader name="5) Hanging Knee Raise or Sit-Up" sets="2" reps="8–15" c="#47E8FF" />
-
-            <H4>Hanging Knee Raise — How to do it</H4>
-            <Li>Hang from pull-up bar</Li>
-            <Li>Bend knees and bring them up toward chest</Li>
-            <Li>Lower slowly</Li>
-            <H4>Think</H4>
-            <Li c="#47E8FF">Curl pelvis slightly upward</Li>
-            <Li c="#47E8FF">Avoid huge swinging</Li>
-
-            <H4>Sit-Up — How to do it</H4>
-            <Li>Lie on back with knees bent</Li>
-            <Li>Feet on floor</Li>
-            <Li>Curl up and sit tall</Li>
-            <Li>Lower under control</Li>
-            <P>For general fitness, hanging knee raises are usually a better use of your bar if you can do them without pain.</P>
+            <ExHeader name="5) Farmer Carry" sets="2" reps="30–45 sec" c="#47E8FF" />
+            <P>Two dumbbells, tall posture, steady walk. This is loaded posture and grip training without needing more equipment.</P>
           </Card>
 
           <Card>
-            <ExHeader name="Optional: Dumbbell Curl or Skullcrusher" sets="1–2" reps="10–15" c="#47E8FF" />
-            <P>Only if you have time and want extra arm work.</P>
-            <H4>Curl</H4>
-            <Li>Hold dumbbells at sides</Li>
-            <Li>Curl without swinging</Li>
-            <Li>Lower slowly</Li>
-            <H4>Skullcrusher</H4>
-            <Li>Lie on floor or bench</Li>
-            <Li>Hold dumbbells over chest</Li>
-            <Li>Bend elbows and lower weights toward forehead/ears</Li>
-            <Li>Straighten arms back up</Li>
-            <P>Do these only after the main work.</P>
+            <ExHeader name="6) Dead Bug / Hanging Knee Raise" sets="2" reps="6–12 each side" c="#47E8FF" />
+            <P>Dead bug is the default. Hanging knee raises are great if you can do them without hip or back irritation and without swinging everywhere.</P>
           </Card>
 
           <Divider />
 
           {/* ════════════════ WORKOUT C ════════════════ */}
-          <H2><Tag c="#FF47E8">C</Tag> Workout C (Optional 3rd Day)</H2>
-          <P>This day is shorter and simpler. Keep it lighter or faster. Do not make every day a max effort day.</P>
+          <H2><Tag c="#FF47E8">C</Tag> Workout C: 15-Min Movement Reset</H2>
+          <P>This is not a third hard lifting day. It is a low-friction movement session meant to improve compliance, posture, hips, shoulders, and recovery.</P>
 
           <Card>
             <H4>Pair 1</H4>
-            <Li>Push-Up — 2–3 sets</Li>
-            <Li>Pull-Up or Dumbbell Row — 2–3 sets</Li>
+            <Li>Farmer carry — 2 rounds of 30–45 sec</Li>
+            <Li>Dead hang or scap pull — 2 rounds of 15–30 sec</Li>
             <H4>Pair 2</H4>
-            <Li>Goblet Squat — 2–3 sets</Li>
-            <Li>RDL — 2–3 sets</Li>
+            <Li>Hip flexor stretch — 2 rounds of 30–45 sec /side</Li>
+            <Li>90/90 thoracic reach — 2 rounds of 5–8 /side</Li>
             <H4>Pair 3</H4>
-            <Li>Overhead Press — 2 sets</Li>
-            <Li>Plank or Hanging Knee Raise — 2 sets</Li>
+            <Li>Glute bridge — 2 rounds of 10–15</Li>
+            <Li>Dead bug — 2 rounds of 6–10 /side</Li>
           </Card>
 
           <Divider />
@@ -931,21 +789,27 @@ export default function App() {
 
           <Card>
             <H4>Week 1 — Workout A</H4>
-            <Li>Goblet squat — 2 × 10</Li>
-            <Li>Push-up — 2 × 8–12</Li>
+            <Li>Goblet squat — 2 × 8</Li>
+            <Li>Push-up — 2 × 8</Li>
             <Li>One-arm row — 2 × 10 each side</Li>
-            <Li>RDL — 2 × 10</Li>
-            <Li>Plank — 2 × 20–30 sec</Li>
+            <Li>Glute bridge or hip thrust — 2 × 10</Li>
+            <Li>Suitcase carry — 2 × 30 sec each side</Li>
+            <Li>Side plank — 2 × 20 sec each side</Li>
 
             <H4>Week 1 — Workout B</H4>
             <Li>Reverse lunge — 2 × 8 each leg</Li>
-            <Li>Pull-up or negative pull-up — 2 × 3–6</Li>
-            <Li>Overhead press — 2 × 10</Li>
-            <Li>RDL — 2 × 10</Li>
-            <Li>Hanging knee raise or sit-up — 2 × 8–10</Li>
+            <Li>Overhead press — 2 × 8</Li>
+            <Li>Inverted row or assisted pull-up — 2 × 5–8</Li>
+            <Li>Lateral lunge — 2 × 6 each side</Li>
+            <Li>Farmer carry — 2 × 30 sec</Li>
+            <Li>Dead bug — 2 × 6 each side</Li>
+
+            <H4>Week 1 — Workout C</H4>
+            <Li>Carry + hang + hip stretch + thoracic reach + glute bridge + dead bug</Li>
+            <Li>Keep it easy. You should finish feeling better than when you started.</Li>
 
             <H4>Week 2</H4>
-            <P>Try to add 1–2 reps per set, or slightly better control. Do not rush to add weight if form is messy.</P>
+            <P>Try to add 1–2 reps per set, 5–10 more seconds on carries or hangs, or slightly better control. Do not rush load if positions are sloppy.</P>
           </Card>
 
           <Divider />
@@ -955,14 +819,16 @@ export default function App() {
           <Card>
             <H4>Goblet Squat</H4>
             <div style={{ ...S.mono, fontSize: 12, color: "rgba(255,255,255,0.45)", lineHeight: 1.8, marginBottom: 8 }}>
-              W1: 10, 10 → W2: 11, 10 → W3: 12, 11, 10 → W4: 13, 12, 11<br />Once you reach 15s on all sets, go heavier
+              8, 8 → 9, 8 → 10, 9, 8 → 12, 12, 12<br />Then go heavier and return to 8s
             </div>
             <H4>Push-Up</H4>
-            <P>Incline push-up → lower incline → floor push-up → feet elevated</P>
-            <H4>Pull-Up</H4>
-            <P>Negatives → assisted pull-ups → full pull-ups → more reps</P>
-            <H4>RDL</H4>
-            <P>Same reps but slower lowering → then heavier dumbbells</P>
+            <P>Higher incline → lower incline → floor push-up → feet elevated</P>
+            <H4>Pull-Up Path</H4>
+            <P>Dead hang/scap pull → inverted row → assisted pull-up → 5–8 second negatives → full pull-up</P>
+            <H4>Carries</H4>
+            <P>Longer duration first, then heavier dumbbells</P>
+            <H4>Glute Bridge / Hip Thrust</H4>
+            <P>12–15 clean reps → longer pause at top → heavier dumbbell → single-leg version</P>
           </Card>
 
           <Divider />
@@ -973,16 +839,16 @@ export default function App() {
             <P>If the dumbbells stop feeling challenging:</P>
             <Li c="#E8FF47">Slow the lowering to 3 seconds</Li>
             <Li c="#E8FF47">Add a 1–2 second pause</Li>
-            <Li c="#E8FF47">Do single-leg or split-leg versions</Li>
-            <Li c="#E8FF47">Increase reps</Li>
-            <Li c="#E8FF47">Reduce rest a little</Li>
+            <Li c="#E8FF47">Use single-leg or offset versions</Li>
+            <Li c="#E8FF47">Increase carry time before adding complexity</Li>
+            <Li c="#E8FF47">Shorten rest slightly only after form is solid</Li>
             <H4>Best exercises for lighter dumbbells</H4>
             <Li>Bulgarian split squat</Li>
             <Li>Reverse lunge</Li>
             <Li>One-arm row</Li>
             <Li>Single-arm overhead press</Li>
-            <Li>Slow RDL</Li>
-            <Li>Feet-elevated push-ups</Li>
+            <Li>Hip thrust with pause</Li>
+            <Li>Suitcase and farmer carries</Li>
           </Card>
 
           {/* ── TROUBLESHOOTING ── */}
@@ -990,15 +856,14 @@ export default function App() {
           <Card>
             <H4>Knees hurt on squat/lunge</H4>
             <Li>Shorten range</Li>
-            <Li>Try reverse lunge instead of split squat</Li>
-            <Li>Slow down</Li>
-            <Li>Keep weight lighter first</Li>
+            <Li>Use reverse lunge before Bulgarian split squat</Li>
+            <Li>Slow down and own the bottom</Li>
+            <Li>Hold onto support if balance is the real issue</Li>
 
-            <H4>Lower back feels bad on RDL</H4>
-            <Li>Reduce range</Li>
-            <Li>Keep dumbbells closer to legs</Li>
-            <Li>Bend knees slightly more</Li>
-            <Li>Think "hips back" instead of "touch floor"</Li>
+            <H4>Lower back feels bad on bridges, carries, or bugs</H4>
+            <Li>Keep ribs down and reduce range</Li>
+            <Li>Use lighter weight on carries</Li>
+            <Li>Exhale fully on dead bugs instead of rushing</Li>
 
             <H4>Shoulders hurt on push-up or press</H4>
             <Li>Reduce range</Li>
@@ -1009,17 +874,21 @@ export default function App() {
             <H4>Pull-ups feel impossible</H4>
             <Li>Do dead hangs</Li>
             <Li>Scapular pulls</Li>
-            <Li>Negatives</Li>
-            <Li>Assisted reps with foot on chair</Li>
+            <Li>Inverted rows</Li>
+            <Li>Assisted reps before negatives</Li>
           </Card>
 
           {/* ── GLOSSARY ── */}
           <H2>Simple Exercise Glossary</H2>
           <Card>
+            <H4>Inverted Row</H4>
+            <P>A horizontal pulling exercise where your body is under a bar, table, or straps and you pull your chest toward it. Great bridge to pull-ups.</P>
             <H4>Scapular Pull</H4>
             <P>Hang from the bar and pull your shoulders down slightly without bending elbows much. Then relax back down. Good for learning pull-up control.</P>
             <H4>Dead Hang</H4>
             <P>Just hang from the bar with relaxed or slightly active shoulders. Good for grip and shoulder comfort if it feels okay.</P>
+            <H4>Carry</H4>
+            <P>Walk with load while staying tall and controlled. Carries train grip, trunk stiffness, posture, and real-world strength all at once.</P>
             <H4>Neutral Spine</H4>
             <P>Your back stays in its normal shape. Not over-arched, not rounded hard.</P>
             <H4>Brace</H4>
@@ -1049,10 +918,10 @@ export default function App() {
             <P>If you stay consistent for 8 weeks:</P>
             <Li c="#E8FF47">Better energy</Li>
             <Li c="#E8FF47">Improved general strength</Li>
-            <Li c="#E8FF47">Stronger back, legs, and pressing muscles</Li>
+            <Li c="#E8FF47">Stronger back, legs, glutes, and pressing muscles</Li>
             <Li c="#E8FF47">Visible improvement if your diet is decent</Li>
             <Li c="#E8FF47">Better pull-up ability</Li>
-            <Li c="#E8FF47">Better movement quality</Li>
+            <Li c="#E8FF47">Better movement quality and posture</Li>
             <P>Not magic. But real progress.</P>
           </Card>
 
