@@ -17,7 +17,7 @@ const WORKOUTS = {
       {
         label: "Pair 2",
         exercises: [
-          { name: "One-Arm DB Row", sets: 3, reps: "8–15 /side", icon: "←", cues: ["Pull with elbow, not hand", "Row toward hip", "Torso still"], harder: ["Heavier DB", "1s squeeze at top", "Slower lowering"] },
+          { name: "One-Arm DB Row", sets: 3, reps: "8–15 /side", icon: "↔", cues: ["Pull with elbow, not hand", "Row toward hip", "Torso still"], harder: ["Heavier DB", "1s squeeze at top", "Slower lowering"] },
           { name: "DB Glute Bridge / Hip Thrust", sets: 3, reps: "10–15", icon: "⬆", cues: ["Drive through whole foot", "Ribs down", "Squeeze glutes at top"], harder: ["Heavier DB on hips", "2s pause at top", "Single-leg version"] },
         ],
       },
@@ -198,12 +198,29 @@ const S = {
   dim: { color: "rgba(255,255,255,0.2)" },
 };
 
+// ─── BEEP ──────────────────────────────────────────────────────────
+function playBeep(freq = 800, duration = 150, vol = 0.3) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.value = freq;
+    gain.gain.value = vol;
+    osc.start();
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration / 1000);
+    osc.stop(ctx.currentTime + duration / 1000);
+  } catch {}
+}
+
 // ─── TIMER ──────────────────────────────────────────────────────────
 function RestTimer({ seconds: initial, label, color, onDone }) {
   const [left, setLeft] = useState(initial);
   const cb = useRef(onDone); cb.current = onDone;
   useEffect(() => {
-    if (left <= 0) { cb.current(); return; }
+    if (left <= 0) { playBeep(1000, 300, 0.4); playBeep(1200, 300, 0.4); cb.current(); return; }
+    if (left <= 3) playBeep(600, 100, 0.2);
     const t = setTimeout(() => setLeft((l) => l - 1), 1000);
     return () => clearTimeout(t);
   }, [left]);
@@ -295,6 +312,90 @@ function GuidedStep({ step, color, reps, onReps, onDone, isLast }) {
   );
 }
 
+// ─── HISTORY VIEW ──────────────────────────────────────────────────
+function HistoryView({ log, setLog, setView }) {
+  const [expanded, setExpanded] = useState(null);
+  const entries = Object.entries(log).filter(([, v]) => v?.completed).sort(([a], [b]) => b.localeCompare(a));
+
+  function formatDate(dateStr) {
+    const d = new Date(dateStr + "T12:00:00");
+    return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  }
+
+  function groupByExercise(exercises) {
+    if (!exercises) return [];
+    const map = {};
+    exercises.forEach((e) => {
+      if (!map[e.name]) map[e.name] = { name: e.name, sets: [], pairLabel: e.pairLabel, repsLabel: e.repsLabel };
+      map[e.name].sets.push(e.reps);
+    });
+    return Object.values(map);
+  }
+
+  return (
+    <div style={{ ...S.page, padding: "0 0 40px" }}>
+      <style>{FONTS}</style>
+      <div style={{ padding: "48px 24px 0" }}>
+        <button onClick={() => setView("home")} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.4)", cursor: "pointer", fontSize: 14, fontFamily: "'Sora', sans-serif", padding: "0 0 16px" }}>← Back</button>
+        <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.03em" }}>History</h2>
+        <div style={{ fontSize: 13, ...S.muted, marginTop: 4 }}>{entries.length} sessions logged</div>
+      </div>
+      <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 8 }}>
+        {!entries.length && <div style={{ textAlign: "center", padding: 40, ...S.dim, fontSize: 14 }}>No workouts logged yet. Go crush one.</div>}
+        {entries.map(([date, v], i) => {
+          const w = v.workout ? WORKOUTS[v.workout] : null;
+          const isOpen = expanded === date;
+          const grouped = groupByExercise(v.exercises);
+          const totalSets = v.exercises ? v.exercises.length : 0;
+
+          return (
+            <div key={date} style={{ background: "rgba(255,255,255,0.02)", border: `1px solid ${isOpen && w ? w.color + "20" : "rgba(255,255,255,0.04)"}`, borderRadius: 14, animation: `fadeIn ${0.2 + i * 0.05}s ease`, overflow: "hidden" }}>
+              <button onClick={() => setExpanded(isOpen ? null : date)} style={{ width: "100%", display: "flex", alignItems: "center", gap: 14, padding: "14px 18px", background: "none", border: "none", cursor: "pointer", color: "#fff", fontFamily: "'Sora', sans-serif", textAlign: "left" }}>
+                {w && <div style={{ width: 36, height: 36, borderRadius: 10, background: `${w.color}12`, border: `1px solid ${w.color}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: w.color, ...S.mono, flexShrink: 0 }}>{w.label}</div>}
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 14, fontWeight: 500 }}>{w?.name || "Workout"}</div>
+                  <div style={{ fontSize: 11, ...S.muted, marginTop: 2 }}>{formatDate(date)}{totalSets ? ` · ${totalSets} sets` : ""}</div>
+                </div>
+                <span style={{ fontSize: 16, color: "rgba(255,255,255,0.2)", transform: isOpen ? "rotate(180deg)" : "none", transition: "transform 0.2s", flexShrink: 0 }}>▾</span>
+              </button>
+
+              {isOpen && (
+                <div style={{ padding: "0 18px 16px", animation: "fadeIn 0.15s ease" }}>
+                  <div style={{ height: 1, background: "rgba(255,255,255,0.06)", marginBottom: 14 }} />
+                  {grouped.length > 0 ? (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                      {grouped.map((ex, j) => (
+                        <div key={j} style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <div style={{ fontSize: 13, fontWeight: 500, color: "rgba(255,255,255,0.7)" }}>{ex.name}</div>
+                            <div style={{ fontSize: 11, ...S.muted, marginTop: 1 }}>{ex.repsLabel}</div>
+                          </div>
+                          <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
+                            {ex.sets.map((r, si) => (
+                              <div key={si} style={{ ...S.mono, fontSize: 13, fontWeight: 600, color: w?.color || "#E8FF47", background: `${w?.color || "#E8FF47"}12`, padding: "4px 10px", borderRadius: 8, minWidth: 36, textAlign: "center" }}>{r}</div>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <div style={{ fontSize: 12, ...S.dim, textAlign: "center", padding: 8 }}>No detailed data for this session</div>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {entries.length > 0 && (
+        <div style={{ textAlign: "center", padding: 20 }}>
+          <button onClick={() => setLog({})} style={{ background: "none", border: "1px solid rgba(255,0,0,0.15)", color: "rgba(255,100,100,0.5)", padding: "8px 20px", borderRadius: 8, cursor: "pointer", fontSize: 12, fontFamily: "'Sora', sans-serif" }}>Clear History</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // ─── MAIN APP ───────────────────────────────────────────────────────
 export default function App() {
   const [log, setLog] = useState(loadLog);
@@ -330,7 +431,12 @@ export default function App() {
 
   function advanceStep() {
     if (stepIndex >= steps.length - 1) {
-      setLog((p) => ({ ...p, [todayKey()]: { completed: true, workout: activeWorkout, date: todayKey(), reps: repsLog } }));
+      const exerciseSummary = Object.entries(repsLog).map(([idx, r]) => {
+        const s = steps[parseInt(idx)];
+        if (!s || s.type !== "exercise") return null;
+        return { name: s.exercise.name, set: s.setNumber, totalSets: s.totalSets, reps: r, repsLabel: s.exercise.reps, pairLabel: s.pairLabel };
+      }).filter(Boolean);
+      setLog((p) => ({ ...p, [todayKey()]: { completed: true, workout: activeWorkout, date: todayKey(), reps: repsLog, exercises: exerciseSummary } }));
       setView("done");
     } else {
       setStepIndex((i) => i + 1);
@@ -504,35 +610,7 @@ export default function App() {
 
   // ─── HISTORY ──────────────────────────────────────────────────────
   if (view === "history") {
-    const entries = Object.entries(log).filter(([, v]) => v?.completed).sort(([a], [b]) => b.localeCompare(a));
-    return (
-      <div style={{ ...S.page, padding: "0 0 40px" }}>
-        <style>{FONTS}</style>
-        <div style={{ padding: "48px 24px 0" }}>
-          <button onClick={() => setView("home")} style={{ background: "none", border: "none", color: "rgba(255,255,255,0.4)", cursor: "pointer", fontSize: 14, fontFamily: "'Sora', sans-serif", padding: "0 0 16px" }}>← Back</button>
-          <h2 style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.03em" }}>History</h2>
-          <div style={{ fontSize: 13, ...S.muted, marginTop: 4 }}>{entries.length} sessions logged</div>
-        </div>
-        <div style={{ padding: "20px", display: "flex", flexDirection: "column", gap: 8 }}>
-          {!entries.length && <div style={{ textAlign: "center", padding: 40, ...S.dim, fontSize: 14 }}>No workouts logged yet. Go crush one.</div>}
-          {entries.map(([date, v], i) => {
-            const w = v.workout ? WORKOUTS[v.workout] : null;
-            return (
-              <div key={date} style={{ display: "flex", alignItems: "center", gap: 14, padding: "14px 18px", background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.04)", borderRadius: 12, animation: `fadeIn ${0.2 + i * 0.05}s ease` }}>
-                {w && <div style={{ width: 36, height: 36, borderRadius: 10, background: `${w.color}12`, border: `1px solid ${w.color}25`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: w.color, ...S.mono }}>{w.label}</div>}
-                <div style={{ flex: 1, fontSize: 14, fontWeight: 500 }}>{w?.name || "Workout"}</div>
-                <div style={{ fontSize: 12, ...S.dim, ...S.mono }}>{date}</div>
-              </div>
-            );
-          })}
-        </div>
-        {entries.length > 0 && (
-          <div style={{ textAlign: "center", padding: 20 }}>
-            <button onClick={() => setLog({})} style={{ background: "none", border: "1px solid rgba(255,0,0,0.15)", color: "rgba(255,100,100,0.5)", padding: "8px 20px", borderRadius: 8, cursor: "pointer", fontSize: 12, fontFamily: "'Sora', sans-serif" }}>Clear History</button>
-          </div>
-        )}
-      </div>
-    );
+    return <HistoryView log={log} setLog={setLog} setView={setView} />;
   }
 
   // ─── REFERENCE ─────────────────────────────────────────────────────
